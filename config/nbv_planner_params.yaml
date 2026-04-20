@@ -1,0 +1,60 @@
+/**:
+  ros__parameters:
+    # 相机参数
+    camera:
+      fov_horizontal: 60.0      # 水平视场角 (度)
+      fov_vertical: 45.0        # 垂直视场角 (度)
+      max_range: 5.0            # 最大探测距离 (米)
+      ray_density: 2            # 射线密度 (每弧度射线数)
+
+    # 能耗模型参数
+    energy:
+      hover_power: 500.0        # 悬停功率 (瓦特)
+      cruise_speed: 5.0         # 巡航速度 (米/秒)
+      cruise_power_per_speed: 100.0  # 巡航功率斜率 (W/(m/s))
+      battery_capacity: 15000.0      # 电池容量 (瓦时)
+
+    # 运动约束参数
+    motion:
+      max_speed: 5.0            # 最大速度 (米/秒) - PX4 限制
+      max_acceleration: 3.0     # 最大加速度 (米/秒²) - PX4 限制
+      min_safe_distance: 2.0    # 最小安全距离 (米) - 与障碍物保持
+
+    # 植物中心位置 (根据实际情况调整)
+    plant:
+      center_x: 0.0             # 植物中心 X 坐标 (米)
+      center_y: 0.0             # 植物中心 Y 坐标 (米)
+      center_z: 0.3             # 植物中心 Z 坐标 (米) - 苜蓿株高 30-60cm
+
+    # NBV 规划器参数
+    nbv_planner:
+      max_iterations: 100       # 最大迭代次数
+      viewpoint_grid_size: 2.0  # 候选视点网格大小 (米)
+      target_coverage: 0.8      # 目标覆盖率 (80%)
+      alpha: 0.7                # 信息增益权重
+      beta: 0.3                 # 飞行代价权重
+      
+    # 飞行高度范围 (项目书要求 5-12 米)
+    flight:
+      min_height: 5.0           # 最低飞行高度 (米)
+      max_height: 12.0          # 最高飞行高度 (米)
+      search_radius: 5.0        # 搜索半径 (米)
+
+    # 轨迹服务器参数 (新增)
+    trajectory:
+      frequency: 50.0           # 轨迹发布频率 (Hz)
+      cruise_speed: 2.0         # 巡航速度 (米/秒)
+      max_acceleration: 3.0     # 最大加速度 (米/秒²)
+
+    # PSO 优化器参数 (新增)
+    pso_optimizer:
+      num_particles: 30         # 粒子数量
+      max_iterations: 40        # 最大迭代次数
+      inertia_weight: 0.729     # 惯性权重 w
+      cognitive_coefficient: 1.494  # 认知系数 c1
+      social_coefficient: 1.494     # 社会系数 c2
+      max_velocity: 2.0         # 最大速度限制 (m/s)
+      
+    # 优化模式选择
+    optimization:
+      use_pso: true             # 是否使用 PSO 优化 (true: PSO, false: 网格采样)
